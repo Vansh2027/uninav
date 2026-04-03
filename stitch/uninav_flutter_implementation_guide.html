@@ -1,0 +1,75 @@
+# UniNav: Flutter Technical Implementation Guide
+
+## 1. Architecture & State Management
+*   **Pattern:** Clean Architecture (Feature-driven).
+*   **State Management:** Riverpod (for global providers like `MapProvider`, `LocationProvider`, `SearchProvider`).
+*   **Navigation:** GoRouter for declarative routing.
+
+## 2. Shared Component Library (Flutter Widgets)
+
+### `UniNavMap` (Core Widget)
+*   **Type:** GoogleMaps Flutter plugin integration.
+*   **Role:** The persistent background layer for all navigation screens.
+*   **State:** Controlled via `MapController` and `MarkerSet` state.
+
+### `SearchFloatingBar`
+*   **Structure:** `Container` -> `Material` (elevation 2) -> `Row` (Icon, Expanded TextField, Filter Icon).
+*   **Logic:** Debounced search queries to `SearchProvider`.
+
+### `DraggableNavSheet`
+*   **Structure:** `DraggableScrollableSheet` -> `Container` -> `ListView.builder`.
+*   **Logic:** Dynamic sizing based on content (e.g., collapsed for "Nearby", expanded for "Route Steps").
+
+## 3. Screen-Specific Widget Trees
+
+### Home Screen (Map Dashboard)
+```dart
+Scaffold(
+  body: Stack(
+    children: [
+      GoogleMap(...),
+      Positioned(top: 40, child: SearchFloatingBar()),
+      Positioned(bottom: 20, right: 16, child: RecenterFAB()),
+      DraggableNavSheet(child: NearbyPlacesList()),
+    ],
+  ),
+  bottomNavigationBar: UniNavBottomBar(),
+)
+```
+
+### Search Screen
+```dart
+Scaffold(
+  appBar: SearchHeader(), // Persistent search input
+  body: Column(
+    children: [
+      CategoryGrid(), // Buildings, Rooms, Facilities
+      Expanded(child: SearchResultsList()),
+    ],
+  ),
+)
+```
+
+### Navigation Screen (Turn-by-Turn)
+```dart
+Scaffold(
+  body: Stack(
+    children: [
+      GoogleMap(polylines: activeRoute),
+      Positioned(top: 0, child: TurnInstructionCard()),
+      DraggableNavSheet(child: StepByStepList()),
+      Positioned(bottom: 100, child: NavigationStatusOverlay()),
+    ],
+  ),
+)
+```
+
+## 4. Design Tokens (Implementation)
+*   **Color System:** 
+    *   `Primary`: #1d2832 (Deep Slate)
+    *   `Accent`: #741c00 (International Orange for routes)
+    *   `Surface`: #f8f9fa
+*   **Typography:** Inter (Google Fonts)
+    *   `LabelSmall`: 10pt, Bold, All-caps, spacing: 1.2
+    *   `HeadlineMedium`: 24pt, ExtraBold, tracking: -0.5
+*   **Spacing:** 8pt base grid system.

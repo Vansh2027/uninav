@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UniNav | Indoor Wayfinding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d8e4f1",
+                    "on-secondary-fixed": "#091d2e",
+                    "on-secondary-container": "#526478",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed-variant": "#862200",
+                    "on-tertiary-container": "#ff8460",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-container": "#741c00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb5a0",
+                    "secondary-fixed-dim": "#b5c8df",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-variant": "#e1e3e4",
+                    "surface-tint": "#54606b",
+                    "surface-container": "#edeeef",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary": "#4e6073",
+                    "primary-fixed-dim": "#bcc8d5",
+                    "primary": "#1d2832",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#bcc8d5",
+                    "on-primary-fixed-variant": "#3d4853",
+                    "primary-container": "#333e48",
+                    "outline": "#74777d",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-secondary-fixed-variant": "#36485b",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#cfe2f9",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d1e4fb",
+                    "tertiary": "#4e1000",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#121d26",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#9da8b5",
+                    "on-tertiary-fixed": "#3b0900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .floor-plan-grid {
+            background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+                              linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-tertiary-container selection:text-on-tertiary-container overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Anchor -->
+<header class="bg-slate-900 dark:bg-slate-950 flex justify-between items-center w-full px-6 h-16 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white cursor-pointer hover:bg-slate-800 transition-colors duration-150 p-2 rounded">menu</span>
+<h1 class="text-white text-lg font-black tracking-widest font-inter uppercase">UNINAV</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<span class="text-slate-400 font-inter tracking-wider uppercase text-[12px] cursor-pointer hover:text-white transition-all">Explore</span>
+<span class="text-slate-400 font-inter tracking-wider uppercase text-[12px] cursor-pointer hover:text-white transition-all">Routes</span>
+<span class="text-orange-500 font-bold font-inter tracking-wider uppercase text-[12px] cursor-pointer">Maps</span>
+<span class="text-slate-400 font-inter tracking-wider uppercase text-[12px] cursor-pointer hover:text-white transition-all">Account</span>
+</div>
+<span class="material-symbols-outlined text-white cursor-pointer hover:bg-slate-800 transition-colors duration-150 p-2 rounded">account_circle</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow relative overflow-hidden bg-surface-container">
+<!-- Background Map Interface -->
+<div class="absolute inset-0 floor-plan-grid opacity-40"></div>
+<!-- Simulated Architectural Floor Plan -->
+<div class="absolute inset-0 flex items-center justify-center p-8">
+<div class="relative w-full max-w-5xl h-full max-h-[700px] bg-white shadow-sm border-2 border-outline-variant/20 rounded-lg overflow-hidden flex flex-col">
+<!-- Status Overlay (Legend) -->
+<div class="absolute top-6 left-6 z-10 flex items-center gap-3 px-4 py-2 bg-primary text-white rounded-sm shadow-lg">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span class="font-headline font-bold text-[10px] tracking-widest uppercase">INDOOR GPS ACTIVE</span>
+</div>
+<!-- Navigation Controls -->
+<div class="absolute bottom-6 left-6 z-10 flex flex-col gap-2">
+<button class="w-12 h-12 bg-white text-primary shadow-lg border border-outline-variant/10 flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-12 h-12 bg-white text-primary shadow-lg border border-outline-variant/10 flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="w-12 h-12 bg-primary text-white shadow-lg flex items-center justify-center mt-2">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Vertical Floor Selector -->
+<div class="absolute right-6 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-1 bg-primary p-1.5 rounded shadow-xl">
+<button class="w-14 h-14 flex items-center justify-center text-slate-400 font-headline font-black text-sm hover:text-white transition-colors">L4</button>
+<button class="w-14 h-14 flex items-center justify-center text-slate-400 font-headline font-black text-sm hover:text-white transition-colors">L3</button>
+<div class="w-14 h-14 flex items-center justify-center bg-tertiary-container text-on-tertiary-container font-headline font-black text-sm shadow-inner rounded-sm border border-on-tertiary-container/30">L2</div>
+<button class="w-14 h-14 flex items-center justify-center text-slate-400 font-headline font-black text-sm hover:text-white transition-colors">L1</button>
+<button class="w-14 h-14 flex items-center justify-center text-slate-400 font-headline font-black text-sm hover:text-white transition-colors">B1</button>
+</div>
+<!-- Map Canvas Visualization -->
+<div class="w-full h-full p-12 relative flex items-center justify-center">
+<div class="w-full h-full border-[10px] border-surface-container-high bg-surface-container-low rounded-xl relative">
+<!-- Room Blocks (Simplified Architectural Style) -->
+<!-- North Wing -->
+<div class="absolute top-0 left-1/4 w-1/2 h-24 bg-white border-b-2 border-outline-variant/40 flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Room 402</span>
+</div>
+<!-- West Wing -->
+<div class="absolute top-1/4 left-0 w-32 h-1/2 bg-white border-r-2 border-outline-variant/40 flex items-center justify-center vertical-text">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase rotate-90">Lounge Area</span>
+</div>
+<!-- Central Corridor -->
+<div class="absolute inset-32 bg-surface-container flex items-center justify-center border-2 border-dashed border-outline-variant/20">
+<!-- Destination Pin -->
+<div class="relative flex flex-col items-center">
+<div class="bg-tertiary-container text-on-tertiary-container px-3 py-1.5 rounded-sm font-headline font-black text-[11px] mb-1 tracking-wider shadow-lg">
+                                    YOU ARE HERE
+                                </div>
+<div class="w-4 h-4 bg-tertiary-container border-2 border-white rounded-full shadow-lg ring-4 ring-tertiary-container/20"></div>
+</div>
+</div>
+<!-- Service Area -->
+<div class="absolute bottom-0 right-1/4 w-40 h-24 bg-white border-t-2 border-l-2 border-outline-variant/40 flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">wc</span>
+<span class="text-[9px] font-bold text-on-surface-variant tracking-widest uppercase">Restrooms</span>
+</div>
+<!-- Lab Area -->
+<div class="absolute top-1/4 right-0 w-32 h-40 bg-surface-variant/30 border-l-2 border-outline-variant/40 flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase text-center px-4">Bio-Chemistry Lab</span>
+</div>
+<!-- Label Accents (Wayfinding Labels) -->
+<div class="absolute top-4 left-4 bg-primary px-2 py-0.5 text-[8px] font-bold text-white uppercase tracking-tighter">Exit A-12</div>
+<div class="absolute bottom-4 right-4 bg-primary px-2 py-0.5 text-[8px] font-bold text-white uppercase tracking-tighter">Exit B-04</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Info Panel (Bento Style) -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl grid grid-cols-3 gap-4">
+<div class="col-span-2 bg-white p-4 shadow-2xl rounded-xl border border-outline-variant/10 flex items-center gap-6">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">stairs</span>
+</div>
+<div>
+<h3 class="text-primary font-headline font-black text-sm tracking-tight">Main Terminal Hub</h3>
+<p class="text-on-surface-variant text-xs font-medium">Floor 2 • West Corridor</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-sm">2 MIN WALK</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded-sm">120 FT</span>
+</div>
+</div>
+</div>
+<button class="bg-tertiary-container text-on-tertiary-container p-4 shadow-2xl rounded-xl border border-on-tertiary-container/20 flex flex-col items-center justify-center gap-1 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-3xl">directions</span>
+<span class="font-headline font-black text-[10px] tracking-widest uppercase">START</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-slate-900 dark:bg-slate-950 shadow-[0_-4px_24px_rgba(29,40,50,0.08)]">
+<a class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">directions_walk</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-500 border-t-2 border-orange-600 bg-slate-800/50 w-full h-full" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Maps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Account</span>
+</a>
+</nav>
+</body></html>

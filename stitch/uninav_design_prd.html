@@ -1,0 +1,41 @@
+# UniNav: Campus Navigation & Smart Guide - Product Requirements Document
+
+## 1. Project Overview
+**UniNav** is a high-fidelity spatial navigation mobile app designed for students, faculty, and visitors to navigate complex campus environments (indoor and outdoor) efficiently.
+
+## 2. Design Philosophy & Aesthetic
+*   **Core Principle:** Functional over decorative. Spatially intelligent and intentional.
+*   **Inspiration:** Transit systems (Metro maps, Airport signage), wayfinding systems in high-traffic institutional environments.
+*   **Visual Style:** 
+    *   **Grid-based layouts:** Strong alignment and structure.
+    *   **Typography Hierarchy:** High contrast and readability for quick scanning while moving.
+    *   **Color Palette:** Professional and muted (Slate, Navy, Off-white) with high-visibility accent colors (e.g., International Orange or Bright Blue) for active routes and pins.
+    *   **Avoid:** Gradients, glassmorphism, neumorphism, or trendy "Dribbble-style" clutter.
+
+## 3. Core User Flows
+1.  **Onboarding:** Splash screen (minimal branding) -> Login/Entry (with Guest access).
+2.  **Discovery:** Home Screen (Map focus) -> Search (Buildings/Rooms/Facilities).
+3.  **Navigation:** Route Selection -> Turn-by-Turn Navigation -> Destination Reached.
+4.  **Specialized Views:** Indoor navigation (Floor selector) and Voice Navigation overlay.
+
+## 4. Screen Breakdown
+1.  **Splash Screen:** Minimal branding, subtle grid motif.
+2.  **Login / Entry:** Institutional layout, emphasized Guest Access.
+3.  **Home Screen (Map Dashboard):** Full-screen map, floating search bar, bottom sheet for quick actions.
+4.  **Search Screen:** Structured results, smart suggestions, recent searches.
+5.  **Navigation Screen:** Route prominence, expandable step list, time/distance indicators.
+6.  **Indoor Navigation View:** Floor selector, simplified floor maps.
+7.  **Voice Navigation UI:** Minimal, non-blocking overlay.
+8.  **Settings:** Accessibility, map preferences, offline map management.
+
+## 5. Component System (Design Tokens)
+*   **Map Overlays:** Standardized pins, route lines (solid/dashed for indoor/outdoor), highlights.
+*   **Bottom Sheets:** Multi-state (collapsed, half, expanded).
+*   **Navigation Cards:** High-info density, clear CTA.
+*   **Typography:** Sans-serif (e.g., Inter or Roboto) with distinct weights for labels vs. instructions.
+*   **Status Indicators:** GPS strength, Offline mode, Voice Active.
+
+## 6. Accessibility & Performance
+*   **Thumb-friendly:** Primary interactions in the bottom 2/3 of the screen.
+*   **Low-end optimization:** Clean SVG icons, optimized map layers.
+*   **High Contrast:** WCAG AA compliance for all text and navigation elements.

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UniNav | Turn-by-Turn</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d8e4f1",
+                    "on-secondary-fixed": "#091d2e",
+                    "on-secondary-container": "#526478",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed-variant": "#862200",
+                    "on-tertiary-container": "#ff8460",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-container": "#741c00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb5a0",
+                    "secondary-fixed-dim": "#b5c8df",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-variant": "#e1e3e4",
+                    "surface-tint": "#54606b",
+                    "surface-container": "#edeeef",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary": "#4e6073",
+                    "primary-fixed-dim": "#bcc8d5",
+                    "primary": "#1d2832",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#bcc8d5",
+                    "on-primary-fixed-variant": "#3d4853",
+                    "primary-container": "#333e48",
+                    "outline": "#74777d",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-secondary-fixed-variant": "#36485b",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#cfe2f9",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d1e4fb",
+                    "tertiary": "#4e1000",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#121d26",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#9da8b5",
+                    "on-tertiary-fixed": "#3b0900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .map-container {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background overflow-hidden h-screen w-screen flex flex-col">
+<!-- Top Navigation Header (Shared Component: TopAppBar Proxy) -->
+<header class="bg-slate-900 dark:bg-slate-950 flex justify-between items-center w-full px-6 h-16 fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">menu</span>
+<span class="font-inter tracking-tighter font-bold uppercase text-lg font-black tracking-widest text-white">UNINAV</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">account_circle</span>
+</div>
+</header>
+<!-- Main Navigation Interface -->
+<main class="relative flex-grow mt-16 flex flex-col items-center">
+<!-- Full Screen Map Viewport -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="Detailed overhead 3D cartography map of a university campus with clean pathways, grey buildings, and green spaces, institutional style." data-location="University Campus Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZGN8Ks78C6bdJ_LS0RluffZP2V0J6_JojIG9tqeCBPOV6vDd6Af3cEVbKBScR9wKRv8NP4HZe0j-nKQrtNPd6mZitbRiStDyBN7rQ2VbV2pNvAa21M3Ydi78JDFdW01yAhf1ljoDxaOF9L9Ipp_DDXJgo-Zt1zOSewn7wAegZVjXmKpUBwT_BaZZZfhQLHHN5yvNtwC9-dw9wZJ6Zs1AHbbxyxp8Q0dAEHFNbX-d3CMddyPZYVqzuyWzefGDXwN4mD4Nk7sEip8SN"/>
+<!-- Simulated Route Path Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+<path d="M 200 650 L 200 450 L 350 450 L 350 200" fill="none" stroke="#741c00" stroke-linecap="square" stroke-width="8"></path>
+<circle cx="200" cy="650" fill="#1d2832" r="10"></circle> <!-- Start -->
+<rect fill="#741c00" height="20" width="20" x="340" y="190"></rect> <!-- End -->
+</svg>
+</div>
+<!-- Instruction Overlay Card (High-Contrast Institutional Design) -->
+<div class="z-20 w-full max-w-md px-4 pt-6">
+<div class="bg-primary text-on-primary p-6 rounded-lg shadow-2xl flex items-center gap-6 border-b-4 border-tertiary-container">
+<div class="flex-shrink-0 bg-surface-container-lowest/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'wght' 700;">turn_right</span>
+</div>
+<div class="flex-grow">
+<p class="text-on-primary-container font-label uppercase tracking-[0.2em] text-[10px] font-extrabold mb-1">Upcoming Maneuver</p>
+<h1 class="font-headline font-black text-2xl leading-none tracking-tight">TURN RIGHT ON COLLEGE AVE</h1>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline font-black text-3xl">300</span>
+<span class="font-label font-bold uppercase text-sm tracking-widest opacity-80">FT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Geospatial Markers (Floating in Map Space) -->
+<div class="absolute top-[45%] right-[10%] z-10 flex flex-col items-center">
+<div class="bg-primary text-white px-3 py-1 text-[10px] font-black uppercase tracking-tighter rounded-sm mb-1">COLLEGE AVE</div>
+<div class="w-4 h-4 bg-primary rotate-45"></div>
+</div>
+<!-- Bottom Sheet (Collapsed State) -->
+<div class="absolute bottom-16 left-0 right-0 z-30 flex justify-center px-4">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-xl shadow-[0_-8px_30px_rgba(0,0,0,0.12)]">
+<!-- Pull Indicator -->
+<div class="flex justify-center py-3">
+<div class="w-12 h-1 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="px-6 pb-8">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-headline font-black text-2xl tracking-tighter text-primary">Main Stacks</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-0.5 text-[10px] font-black uppercase tracking-widest rounded-sm">Fastest Route</span>
+<p class="text-on-surface-variant font-medium text-sm">Via South Perimeter</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-black text-2xl text-primary leading-none">4 <span class="text-xs uppercase font-bold tracking-tighter">min</span></p>
+<p class="text-on-surface-variant font-label font-bold text-[10px] uppercase tracking-widest mt-1">0.3 MI</p>
+</div>
+</div>
+<!-- Action Row -->
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container-high text-primary py-4 rounded-sm font-label font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg">close</span>
+                            Exit
+                        </button>
+<button class="bg-tertiary-container text-on-tertiary-container py-4 rounded-sm font-label font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">list</span>
+                            Steps
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component: BottomNavBar Proxy) -->
+<!-- Active Destination: Routes (Close alignment with navigation intent) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-slate-900 dark:bg-slate-950 shadow-[0_-4px_24px_rgba(29,40,50,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-orange-500 border-t-2 border-orange-600 bg-slate-800/50 w-full h-full">
+<span class="material-symbols-outlined">directions_walk</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Routes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">layers</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Maps</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Account</span>
+</div>
+</nav>
+<!-- Contextual FAB (Suppressed due to Details/Transactional nature of Nav Screen as per logic rules) -->
+</body></html>

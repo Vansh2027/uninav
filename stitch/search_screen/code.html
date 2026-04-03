@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search - UNINAV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d8e4f1",
+                    "on-secondary-fixed": "#091d2e",
+                    "on-secondary-container": "#526478",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed-variant": "#862200",
+                    "on-tertiary-container": "#ff8460",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-container": "#741c00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb5a0",
+                    "secondary-fixed-dim": "#b5c8df",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-variant": "#e1e3e4",
+                    "surface-tint": "#54606b",
+                    "surface-container": "#edeeef",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary": "#4e6073",
+                    "primary-fixed-dim": "#bcc8d5",
+                    "primary": "#1d2832",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#bcc8d5",
+                    "on-primary-fixed-variant": "#3d4853",
+                    "primary-container": "#333e48",
+                    "outline": "#74777d",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-secondary-fixed-variant": "#36485b",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#cfe2f9",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d1e4fb",
+                    "tertiary": "#4e1000",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#121d26",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#9da8b5",
+                    "on-tertiary-fixed": "#3b0900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+<!-- TopAppBar Navigation Shell -->
+<header class="bg-slate-900 dark:bg-slate-950 flex justify-between items-center w-full px-6 h-16 docked full-width top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="text-white dark:text-slate-100 hover:bg-slate-800 transition-colors duration-150 p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-white text-lg font-black tracking-widest font-inter uppercase">UNINAV</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-white dark:text-slate-100 hover:bg-slate-800 transition-colors duration-150 p-2">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Search Execution Canvas -->
+<main class="flex-grow flex flex-col pt-4 pb-20 px-6 max-w-5xl mx-auto w-full">
+<!-- Persistent Search Bar (Active State) -->
+<div class="sticky top-20 z-40 mb-8">
+<div class="bg-surface-container-lowest flex items-center h-14 px-4 shadow-[0_12px_40px_rgba(29,40,50,0.08)]">
+<span class="material-symbols-outlined text-primary mr-3" data-icon="search">search</span>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-primary font-medium placeholder-on-surface-variant/50" placeholder="Search campus..." type="text" value="Library"/>
+<button class="text-on-surface-variant hover:text-primary p-1">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Category Chips -->
+<section class="mb-10">
+<div class="flex flex-wrap gap-2">
+<button class="bg-primary text-on-primary px-5 py-2.5 text-xs font-bold tracking-widest uppercase flex items-center gap-2 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="corporate_fare">corporate_fare</span>
+                    Buildings
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2.5 text-xs font-bold tracking-widest uppercase flex items-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="meeting_room">meeting_room</span>
+                    Rooms
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2.5 text-xs font-bold tracking-widest uppercase flex items-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_search">person_search</span>
+                    Faculty
+                </button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2.5 text-xs font-bold tracking-widest uppercase flex items-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="restaurant">restaurant</span>
+                    Dining
+                </button>
+</div>
+</section>
+<!-- Asymmetric Layout: Recent Searches vs Results -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+<!-- Left Column: Recent & Quick Access -->
+<aside class="md:col-span-4 space-y-8">
+<div>
+<h2 class="text-[10px] font-black tracking-[0.2em] uppercase text-on-surface-variant mb-6 flex items-center">
+<span class="w-8 h-[2px] bg-primary mr-3"></span>
+                        Recent Searches
+                    </h2>
+<div class="flex flex-col space-y-1">
+<button class="flex items-center justify-between p-3 text-left hover:bg-surface-container-low group transition-all">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-[20px]" data-icon="history">history</span>
+<span class="text-sm font-semibold text-primary">Founders Hall</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-[18px]" data-icon="arrow_outward">arrow_outward</span>
+</button>
+<button class="flex items-center justify-between p-3 text-left hover:bg-surface-container-low group transition-all">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-[20px]" data-icon="history">history</span>
+<span class="text-sm font-semibold text-primary">Library West</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-[18px]" data-icon="arrow_outward">arrow_outward</span>
+</button>
+<button class="flex items-center justify-between p-3 text-left hover:bg-surface-container-low group transition-all">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-[20px]" data-icon="history">history</span>
+<span class="text-sm font-semibold text-primary">Room 402</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-[18px]" data-icon="arrow_outward">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Featured Navigation Target Card -->
+<div class="bg-primary text-white p-6 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="text-[10px] font-black tracking-widest uppercase text-on-tertiary-container mb-2 block">Quick Action</span>
+<h3 class="text-2xl font-bold tracking-tight mb-4">Start Navigation to Next Class</h3>
+<div class="flex items-center text-xs font-medium text-slate-300 gap-2 mb-6">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                            Starts in 12 min
+                        </div>
+<button class="bg-tertiary-container text-on-tertiary-container px-6 py-3 font-bold text-sm tracking-widest uppercase flex items-center justify-center gap-2 w-full hover:brightness-110 transition-all">
+                            Begin Route
+                            <span class="material-symbols-outlined" data-icon="near_me">near_me</span>
+</button>
+</div>
+<!-- Decorative Map Texture -->
+<div class="absolute top-0 right-0 opacity-10 pointer-events-none w-full h-full">
+<img alt="blueprint" class="object-cover w-full h-full" data-alt="minimalist architectural blueprint of a university campus layout dark slate and safety orange accents abstract top view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBCq-jwTkQE3vvFfU__YWpM_6XwGOIM9tL0SthI22MsngWY1Moj6rH3PZES4vHpP19dVJUSk9zKJEUCjLX_YcXe9swJBSUYSCFUETjX1zjI9N1bGhZnUrYZceK-OR52NOt3PD8oa_tIS8AwK1aQ7OFOMRem6dhvcIhUxGaB5yyqLgBXgQ5cvyJJbJgBeuhCEqqUP9zqzrXjzXqGsx3MdgQ6onXIqtZ_3diQ_y4sIDT4AAmsNVY4bLytvDFj4MdVWCKWw4FKYFy1O8Q"/>
+</div>
+</div>
+</aside>
+<!-- Right Column: Results List -->
+<section class="md:col-span-8">
+<h2 class="text-[10px] font-black tracking-[0.2em] uppercase text-on-surface-variant mb-6 flex items-center justify-between">
+<span>Search Results (4)</span>
+<span class="text-on-surface-variant/40">Sort by: Proximity</span>
+</h2>
+<div class="space-y-4">
+<!-- Result Card 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all p-6 flex flex-col md:flex-row md:items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-3">
+<span class="material-symbols-outlined text-white" data-icon="local_library">local_library</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-primary">Main Stacks</h4>
+<p class="text-sm text-on-surface-variant font-medium mt-1">General Library Services &amp; Study Hub</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-4">
+<div class="bg-secondary-container px-3 py-1">
+<span class="text-[11px] font-bold tracking-tighter text-on-secondary-fixed uppercase">250 FT</span>
+</div>
+<button class="bg-primary p-2 group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-white" data-icon="directions">directions</span>
+</button>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all p-6 flex flex-col md:flex-row md:items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-3">
+<span class="material-symbols-outlined text-white" data-icon="deck">deck</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-primary">Student Center</h4>
+<p class="text-sm text-on-surface-variant font-medium mt-1">Dining Hall, Lounge, &amp; Book Store</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-4">
+<div class="bg-secondary-container px-3 py-1">
+<span class="text-[11px] font-bold tracking-tighter text-on-secondary-fixed uppercase">0.2 MI</span>
+</div>
+<button class="bg-primary p-2 group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-white" data-icon="directions">directions</span>
+</button>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all p-6 flex flex-col md:flex-row md:items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-3">
+<span class="material-symbols-outlined text-white" data-icon="science">science</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-primary">Science Library</h4>
+<p class="text-sm text-on-surface-variant font-medium mt-1">STEM Archive &amp; Research Lab</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-4">
+<div class="bg-secondary-container px-3 py-1">
+<span class="text-[11px] font-bold tracking-tighter text-on-secondary-fixed uppercase">0.5 MI</span>
+</div>
+<button class="bg-primary p-2 group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-white" data-icon="directions">directions</span>
+</button>
+</div>
+</div>
+<!-- Result Card 4 (Faculty Example) -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all p-6 flex flex-col md:flex-row md:items-center justify-between group">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-3">
+<span class="material-symbols-outlined text-white" data-icon="badge">badge</span>
+</div>
+<div>
+<h4 class="text-xl font-bold tracking-tight text-primary">Library Administration</h4>
+<p class="text-sm text-on-surface-variant font-medium mt-1">Dean's Office &amp; Staff Directory</p>
+</div>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-4">
+<div class="bg-secondary-container px-3 py-1">
+<span class="text-[11px] font-bold tracking-tighter text-on-secondary-fixed uppercase">0.6 MI</span>
+</div>
+<button class="bg-primary p-2 group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-white" data-icon="directions">directions</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-slate-900 dark:bg-slate-950 shadow-[0_-4px_24px_rgba(29,40,50,0.08)]">
+<a class="flex flex-col items-center justify-center text-orange-500 border-t-2 border-orange-600 bg-slate-800/50 w-full h-full transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="directions_walk">directions_walk</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Maps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 w-full h-full hover:text-white hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold tracking-wider uppercase font-inter mt-1">Account</span>
+</a>
+</nav>
+<!-- FAB Suppression: On search screens, floating actions are hidden to prioritize input -->
+</body></html>

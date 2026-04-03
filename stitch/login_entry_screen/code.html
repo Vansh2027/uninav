@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Access UniNav - Institutional Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d8e4f1",
+                    "on-secondary-container": "#526478",
+                    "tertiary-container": "#741c00",
+                    "on-background": "#191c1d",
+                    "outline": "#74777d",
+                    "surface-tint": "#54606b",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed-dim": "#bcc8d5",
+                    "secondary-fixed-dim": "#b5c8df",
+                    "on-tertiary-fixed": "#3b0900",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed": "#091d2e",
+                    "on-primary-container": "#9da8b5",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed": "#ffdbd1",
+                    "on-secondary-fixed-variant": "#36485b",
+                    "primary-container": "#333e48",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#cfe2f9",
+                    "on-surface-variant": "#43474c",
+                    "surface-bright": "#f8f9fa",
+                    "on-error": "#ffffff",
+                    "primary": "#1d2832",
+                    "on-primary-fixed-variant": "#3d4853",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#d1e4fb",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c4c6cd",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#ff8460",
+                    "background": "#f8f9fa",
+                    "tertiary": "#4e1000",
+                    "surface-dim": "#d9dadb",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#121d26",
+                    "on-tertiary-fixed-variant": "#862200",
+                    "on-surface": "#191c1d",
+                    "surface": "#f8f9fa",
+                    "inverse-primary": "#bcc8d5",
+                    "secondary": "#4e6073",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb5a0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+        }
+        @media (max-width: 1024px) {
+            .asymmetric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+<main class="flex-grow flex items-stretch">
+<div class="asymmetric-grid w-full">
+<section class="hidden lg:flex bg-primary p-12 flex-col justify-between relative overflow-hidden" data-alt="architectural blueprint of a modern university campus with clean lines and geometric shapes on a deep slate background">
+<div class="z-10">
+<div class="text-white font-black tracking-tighter text-3xl mb-8 uppercase">UniNav</div>
+<div class="h-1 w-24 bg-on-tertiary-container mb-12"></div>
+<h2 class="text-white text-6xl font-extrabold tracking-tighter max-w-xl leading-[0.95]">
+                        PRECISION <br/>WAYFINDING <br/>FOR THE <br/>MODERN <br/>CAMPUS.
+                    </h2>
+</div>
+<div class="z-10 flex gap-12 text-on-primary-container font-medium tracking-tight">
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-widest mb-2 opacity-60">System Status</span>
+<span class="text-white flex items-center gap-2">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span> 
+                            Institutional Servers Online
+                        </span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-widest mb-2 opacity-60">Active Nodes</span>
+<span class="text-white">1,402 POI Mapped</span>
+</div>
+</div>
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute inset-0 border-[40px] border-white/20 scale-150 rotate-12"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 border-[1px] border-white/40"></div>
+</div>
+</section>
+<section class="flex flex-col justify-center items-center p-8 md:p-16 bg-surface">
+<div class="w-full max-w-md">
+<div class="mb-12">
+<span class="text-xs font-black tracking-[0.2em] text-tertiary-container uppercase mb-4 block">Navigation Portal</span>
+<h1 class="text-4xl font-black text-primary tracking-tighter mb-2 uppercase">Access UniNav</h1>
+<p class="text-on-surface-variant font-medium tracking-tight border-l-2 border-surface-container-highest pl-4">
+                            Campus Navigation &amp; Smart Guide
+                        </p>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-5 px-6 rounded-lg font-bold flex items-center justify-between group hover:bg-primary-container transition-colors shadow-sm">
+<span class="tracking-tight uppercase">Continue as Guest</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<div class="relative py-8 flex items-center">
+<div class="flex-grow border-t border-surface-container-highest"></div>
+<span class="flex-shrink mx-4 text-[10px] font-black uppercase tracking-widest text-outline">Institutional SSO</span>
+<div class="flex-grow border-t border-surface-container-highest"></div>
+</div>
+<button class="w-full border-2 border-primary text-primary py-5 px-6 rounded-lg font-bold flex items-center justify-between hover:bg-surface-container transition-colors">
+<span class="tracking-tight uppercase">Institutional Login</span>
+<span class="material-symbols-outlined">account_balance</span>
+</button>
+</div>
+<div class="mt-12 p-6 bg-surface-container-low rounded-lg">
+<div class="flex items-start gap-4 mb-4">
+<span class="material-symbols-outlined text-tertiary-container mt-1">info</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                Guest access provides full map functionality, directory search, and transit times. Institutional login is required for room bookings and secure facility access.
+                            </p>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[9px] font-bold uppercase text-on-surface-variant">Public Access</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[9px] font-bold uppercase text-on-surface-variant">Wayfinding Enabled</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="bg-surface-container-lowest py-8 px-8 border-t border-surface-container">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-6">
+<div class="text-[10px] font-black tracking-widest text-primary uppercase">Version 1.0.2</div>
+<div class="h-3 w-[1px] bg-outline-variant hidden md:block"></div>
+<div class="text-[10px] font-bold tracking-tight text-on-surface-variant uppercase">University Facilities &amp; Services</div>
+</div>
+<div class="flex gap-8">
+<a class="text-[10px] font-bold text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#">Privacy Policy</a>
+<a class="text-[10px] font-bold text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#">Terms of Use</a>
+<a class="text-[10px] font-bold text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>
